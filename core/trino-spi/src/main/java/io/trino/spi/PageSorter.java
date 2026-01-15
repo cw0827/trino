@@ -25,4 +25,19 @@ public interface PageSorter
      * @return Iterator of sorted pages.
      */
     Iterator<Page> sort(List<Type> types, List<Page> pages, List<Integer> sortChannels, List<SortOrder> sortOrders, int expectedPositions);
+
+    default long[] sortAddress(List<Type> types, List<Page> pages, List<Integer> sortChannels, List<SortOrder> sortOrders, int expectedPositions)
+    {
+        throw new UnsupportedOperationException();
+    }
+
+    default int decodePageIndex(long address)
+    {
+        throw new UnsupportedOperationException();
+    }
+
+    default int decodePositionIndex(long address)
+    {
+        throw new UnsupportedOperationException();
+    }
 }

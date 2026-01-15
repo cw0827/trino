@@ -20,6 +20,6 @@ public class DamengPlugin
 {
     public DamengPlugin()
     {
-        super("dameng", new DamengClientModule());
+        super("dameng", DamengClientModule::new);
     }
 }

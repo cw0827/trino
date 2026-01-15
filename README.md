@@ -57,6 +57,7 @@ Trino is a standard Maven project. Simply run the following command from the
 project root directory:
 
     ./mvnw clean install -DskipTests
+    ./mvnw -pl '!docs' clean install -DskipTests
 
 On the first build, Maven downloads all the dependencies from the internet
 and caches them in the local repository (`~/.m2/repository`), which can take a
