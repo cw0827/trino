@@ -144,7 +144,6 @@ import static io.airlift.slice.Slices.utf8Slice;
 import static io.airlift.slice.Slices.wrappedBuffer;
 import static io.trino.plugin.base.util.JsonTypeUtil.jsonParse;
 import static io.trino.plugin.geospatial.GeoFunctions.stAsBinary;
-import static io.trino.plugin.geospatial.GeoFunctions.stAsText;
 import static io.trino.plugin.geospatial.GeoFunctions.stGeomFromBinary;
 import static io.trino.plugin.jdbc.CaseSensitivity.CASE_INSENSITIVE;
 import static io.trino.plugin.jdbc.CaseSensitivity.CASE_SENSITIVE;
@@ -1498,13 +1497,13 @@ public class MySqlClient
     private ColumnMapping geometryColumnMapping()
     {
         return ColumnMapping.sliceMapping(
-                createUnboundedVarcharType(),
+                geometryType,
                 (resultSet, columnIndex) -> {
                     byte[] wkb = resultSet.getBytes(columnIndex);
                     byte[] standardWkb = Arrays.copyOfRange(wkb, 4, wkb.length);
-                    return stAsText(stGeomFromBinary(wrappedBuffer(standardWkb)));
+                    return stGeomFromBinary(wrappedBuffer(standardWkb));
                 },
-                varcharWriteFunction(),
+                geometryWriteFunction(),
                 DISABLE_PUSHDOWN);
     }
 
