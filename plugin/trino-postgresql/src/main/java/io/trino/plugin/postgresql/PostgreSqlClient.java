@@ -829,6 +829,10 @@ public class PostgreSqlClient
             return WriteMapping.objectMapping(elementDataType + "[]", arrayWriteFunction(elementType, getArrayElementPgTypeName(session, this, elementType)));
         }
 
+        if (type.equals(geometryType)) {
+            return WriteMapping.sliceMapping("geometry", geometryWriteFunction());
+        }
+
         throw new TrinoException(NOT_SUPPORTED, "Unsupported column type: " + type.getDisplayName());
     }
 
